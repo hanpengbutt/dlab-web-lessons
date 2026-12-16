@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="태그의 생김새: 여는 태그(꺾쇠, 태그 이름, 속성), 내용, 닫는 태그가 모여 하나의 요소가 된다">
+  <style>
+    .code { font: 700 22px ui-monospace, Menlo, Consolas, monospace; fill: #111; }
+    .content { font: 700 20px Pretendard, -apple-system, sans-serif; fill: #111; }
+    .label { font: 700 14px Pretendard, -apple-system, sans-serif; fill: #2b2b2b; }
+    .small { font: 500 13px Pretendard, -apple-system, sans-serif; fill: #8a8a8a; }
+    .accent { fill: #ef5a1f; }
+    .line { stroke: #8a8a8a; stroke-width: 1.5; fill: none; }
+    .brace { stroke: #111; stroke-width: 2; fill: none; }
+  </style>
+
+  <!-- 위쪽 이름표 -->
+  <text class="label" x="70" y="38" text-anchor="middle">꺾쇠</text>
+  <path class="line" d="M70 46 V78" />
+  <text class="label" x="116" y="38" text-anchor="middle">태그 이름</text>
+  <path class="line" d="M116 46 V78" />
+  <text class="label accent" x="264" y="30" text-anchor="middle">속성</text>
+  <text class="small" x="264" y="48" text-anchor="middle">이름="값" 으로 추가 정보를 줘요</text>
+  <path class="line" d="M264 56 V78" />
+
+  <!-- 조각들 -->
+  <rect x="50" y="84" width="40" height="52" rx="10" fill="#f4f4f5" />
+  <text class="code" x="70" y="118" text-anchor="middle">&lt;</text>
+  <rect x="96" y="84" width="40" height="52" rx="10" fill="#f4f4f5" />
+  <text class="code" x="116" y="118" text-anchor="middle">a</text>
+  <rect x="142" y="84" width="244" height="52" rx="10" fill="#fff3ec" stroke="#ef5a1f" stroke-width="1.5" />
+  <text class="code" x="264" y="118" text-anchor="middle">href="cat.html"</text>
+  <rect x="392" y="84" width="40" height="52" rx="10" fill="#f4f4f5" />
+  <text class="code" x="412" y="118" text-anchor="middle">&gt;</text>
+  <rect x="438" y="84" width="140" height="52" rx="10" fill="#ffffff" stroke="#d6d6d6" stroke-width="1.5" stroke-dasharray="5 4" />
+  <text class="content" x="508" y="117" text-anchor="middle">고양이 보기</text>
+  <rect x="584" y="84" width="84" height="52" rx="10" fill="#f4f4f5" />
+  <text class="code" x="626" y="118" text-anchor="middle">&lt;/a&gt;</text>
+
+  <!-- 아래쪽 묶음 -->
+  <path class="brace" d="M52 150 V160 H430 V150" />
+  <text class="label" x="241" y="184" text-anchor="middle">여는 태그</text>
+  <path class="brace" d="M440 150 V160 H576 V150" />
+  <text class="label" x="508" y="184" text-anchor="middle">내용</text>
+  <path class="brace" d="M586 150 V160 H666 V150" />
+  <text class="label" x="626" y="184" text-anchor="middle">닫는 태그</text>
+  <text class="small" x="626" y="202" text-anchor="middle">이름 앞에 / 가 붙어요</text>
+
+  <path class="brace" d="M52 224 V236 H666 V224" />
+  <text class="label accent" x="359" y="266" text-anchor="middle">요소 (element) = 여는 태그 + 내용 + 닫는 태그</text>
+</svg>

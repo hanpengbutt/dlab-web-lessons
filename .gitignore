@@ -1,0 +1,38 @@
+# Dependencies
+/node_modules/
+
+# Next.js build output
+/.next/
+/out/
+/build/
+/dist/
+
+# Deployment tooling
+/.vercel/
+
+# Environment variables and local secrets
+.env*
+!.env.example
+!.env.sample
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local agent state
+/.superpowers/
+
+# 학생 시작 저장소 템플릿: 이 폴더 안에서 따로 Git으로 관리한다 (지우면 저장소가 꼬여요)
+/student-template/

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" role="img" aria-label="잠자는 고양이 그림">
+  <rect width="200" height="140" rx="16" fill="#fff3ec" />
+  <ellipse cx="100" cy="98" rx="62" ry="26" fill="#f2a65a" />
+  <circle cx="148" cy="80" r="22" fill="#f2a65a" />
+  <path d="M132 64 L138 48 L146 62 Z M152 62 L160 48 L166 64 Z" fill="#f2a65a" />
+  <path d="M140 82 q4 3 8 0 M154 82 q4 3 8 0" stroke="#5b3a1a" stroke-width="2" fill="none" stroke-linecap="round" />
+  <path d="M40 104 q-18 -4 -14 -22" stroke="#f2a65a" stroke-width="10" fill="none" stroke-linecap="round" />
+  <text x="58" y="44" font-family="sans-serif" font-size="18" font-weight="700" fill="#ef5a1f">z z z</text>
+</svg>
