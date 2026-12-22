@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="width 300px, padding 60px, border 3px인 상자 비교. 브라우저 원래 방식(content-box)은 width가 내용 자리만이라 상자 실제 너비가 426px로 커지고, border-box는 width가 테두리까지 포함한 상자 전체라 실제 너비가 300px 그대로이고 내용 자리가 174px로 좁아진다">
+  <style>
+    .title { font: 800 16px Pretendard, -apple-system, sans-serif; fill: #111; }
+    .label { font: 700 14px Pretendard, -apple-system, sans-serif; fill: #2b2b2b; }
+    .small { font: 500 13px Pretendard, -apple-system, sans-serif; fill: #8a8a8a; }
+    .content { font: 700 16px Pretendard, -apple-system, sans-serif; fill: #111; }
+    .accent { fill: #ef5a1f; }
+    .arrow { stroke: #ef5a1f; stroke-width: 2; fill: none; }
+    .arrow-dark { stroke: #111; stroke-width: 2; fill: none; }
+  </style>
+
+  <!-- 공통 조건 -->
+  <text class="small" x="40" y="24">같은 규칙: width: 300px; padding: 60px; border: 3px solid;</text>
+
+  <!-- 위: 브라우저 원래 방식 -->
+  <text class="title" x="40" y="58">브라우저 원래 방식 (content-box)</text>
+  <rect x="40" y="72" width="320" height="100" rx="10" fill="#fff3ec" stroke="#111" stroke-width="4" />
+  <rect x="87" y="92" width="226" height="60" rx="6" fill="#fff3ec" stroke="#d6d6d6" stroke-width="1.5" stroke-dasharray="5 4" />
+  <text class="content" x="200" y="128" text-anchor="middle">내용</text>
+  <path class="arrow" d="M87 186 H313 M87 179 V193 M313 179 V193" />
+  <text class="label accent" x="200" y="208" text-anchor="middle">width 300px = 내용 자리만</text>
+  <path class="arrow-dark" d="M40 224 H360 M40 217 V231 M360 217 V231" />
+  <text class="label" x="200" y="248" text-anchor="middle">상자 실제 너비 426px</text>
+  <text class="small" x="200" y="266" text-anchor="middle">300 + 안쪽 여백 120 + 테두리 6</text>
+  <text class="label" x="388" y="114">padding을 늘리면</text>
+  <text class="label" x="388" y="134">상자가 커져요</text>
+
+  <!-- 아래: border-box -->
+  <text class="title" x="40" y="312">border-box (우리 수업)</text>
+  <rect x="40" y="326" width="225" height="100" rx="10" fill="#fff3ec" stroke="#111" stroke-width="4" />
+  <rect x="87" y="346" width="131" height="60" rx="6" fill="#fff3ec" stroke="#d6d6d6" stroke-width="1.5" stroke-dasharray="5 4" />
+  <text class="content" x="152" y="382" text-anchor="middle">내용</text>
+  <text class="label" x="296" y="366">padding을 늘리면</text>
+  <text class="label" x="296" y="386">내용 자리가 좁아져요 (174px)</text>
+  <path class="arrow" d="M40 440 H265 M40 433 V447 M265 433 V447" />
+  <text class="label accent" x="152" y="464" text-anchor="middle">width 300px = 상자 실제 너비</text>
+</svg>

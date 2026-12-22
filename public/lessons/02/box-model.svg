@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img" aria-label="상자 모델(border-box): 가운데 내용, 그 바깥의 안쪽 여백(padding), 테두리(border), 가장 바깥의 바깥 여백(margin). width와 height는 테두리까지 포함한 상자 전체의 너비와 높이">
+  <style>
+    .label { font: 700 14px Pretendard, -apple-system, sans-serif; fill: #2b2b2b; }
+    .small { font: 500 13px Pretendard, -apple-system, sans-serif; fill: #8a8a8a; }
+    .content { font: 700 18px Pretendard, -apple-system, sans-serif; fill: #111; }
+    .accent { fill: #ef5a1f; }
+    .arrow { stroke: #ef5a1f; stroke-width: 2; fill: none; }
+  </style>
+
+  <!-- margin: 바깥 여백 -->
+  <rect x="16" y="16" width="528" height="300" rx="16" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="6 5" />
+  <text class="label" x="60" y="44">margin</text>
+  <text class="small" x="120" y="44">바깥 여백 · 상자 크기에 안 들어가요</text>
+
+  <!-- border + padding + content: 배경색이 칠해지는 곳 -->
+  <rect x="68" y="68" width="400" height="196" rx="12" fill="#fff3ec" stroke="#111" stroke-width="6" />
+  <text class="label" x="482" y="96">border</text>
+  <text class="small" x="482" y="114">테두리</text>
+
+  <!-- padding: 안쪽 여백 -->
+  <text class="label accent" x="92" y="100">padding</text>
+  <text class="small" x="156" y="100">안쪽 여백 · 테두리와 내용 사이</text>
+
+  <!-- content: 내용 -->
+  <rect x="128" y="120" width="280" height="110" rx="8" fill="#fff3ec" stroke="#d6d6d6" stroke-width="1.5" stroke-dasharray="5 4" />
+  <text class="content" x="268" y="172" text-anchor="middle">내용</text>
+  <text class="small" x="268" y="194" text-anchor="middle">글자, 목록, 그림</text>
+
+  <!-- width, height: border-box 기준 -->
+  <path class="arrow" d="M65 290 H471 M65 282 V298 M471 282 V298" />
+  <text class="label accent" x="268" y="309" text-anchor="middle">width</text>
+  <path class="arrow" d="M44 65 V267 M36 65 H52 M36 267 H52" />
+  <text class="label accent" x="30" y="166" text-anchor="middle" transform="rotate(-90 30 166)">height</text>
+  <text class="label accent" x="268" y="342" text-anchor="middle">width, height = 테두리까지 포함한 상자 전체의 너비와 높이</text>
+  <text class="small" x="268" y="362" text-anchor="middle">* { box-sizing: border-box; } 를 쓴 기준이에요</text>
+</svg>
