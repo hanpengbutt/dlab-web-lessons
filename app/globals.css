@@ -96,6 +96,9 @@ button { font: inherit; color: inherit; }
 .button-secondary:disabled { background: var(--canvas); border-color: var(--line); color: var(--disabled-ink); }
 .inline-code { font-family: var(--mono); font-size: 0.88em; background: var(--soft); border-radius: var(--radius-xs); padding: var(--space-0-5) var(--space-2); }
 .code-block { font-family: var(--mono); font-size: var(--text-sm); line-height: var(--leading-normal); background: var(--soft); border-radius: var(--radius-item); padding: var(--space-4) var(--space-5); overflow-x: auto; white-space: pre-wrap; }
+.code-wrap { position: relative; margin: 0 0 var(--space-4); }
+.code-wrap .code-block { margin: 0; padding-right: var(--space-20); }
+.code-copy { position: absolute; top: var(--space-2); right: var(--space-2); min-height: var(--control-h-sm); padding: 0 var(--space-3); font-size: var(--text-xs); }
 
 /* 교안 머리 */
 .lesson-header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--space-7); height: var(--header-h); padding: 0 var(--space-7); background: var(--canvas); border-bottom: 1px solid var(--line); }
@@ -229,6 +232,18 @@ button { font: inherit; color: inherit; }
 .tag-card { display: flex; flex-direction: column; gap: var(--space-1-5); padding: var(--space-4); border-radius: var(--radius-item); background: var(--soft); }
 .tag-name { align-self: flex-start; font-family: var(--mono); font-weight: 800; font-size: var(--text-md); padding: var(--space-0-5) var(--space-2); border-radius: var(--radius-xs); background: var(--ink); color: var(--canvas); }
 .tag-description { font-size: var(--text-sm); line-height: var(--leading-snug); }
+.palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-3); }
+.palette-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-item); background: var(--soft); }
+.palette-preview { padding: var(--space-4); border-radius: var(--radius-sm); border: 1px solid var(--line); }
+.palette-preview-title { margin: 0 0 var(--space-1); font-size: var(--text-lg); font-weight: 700; }
+.palette-preview-text { margin: 0; font-size: var(--text-sm); line-height: var(--leading-snug); }
+.palette-name { margin: var(--space-1) 0 0; font-weight: 800; }
+.palette-name span { margin-left: var(--space-2); font-size: var(--text-xs); font-weight: 400; color: var(--mute); }
+.palette-chips { display: flex; flex-wrap: wrap; gap: var(--space-1-5); }
+.palette-chip { display: inline-flex; align-items: center; gap: var(--space-1-5); min-height: var(--control-h-sm); padding: 0 var(--space-2); border: 1px solid var(--line-strong); border-radius: var(--radius-full); background: var(--canvas); font-family: var(--mono); font-size: var(--text-2xs); cursor: pointer; }
+.palette-swatch { width: var(--space-4); height: var(--space-4); border-radius: var(--radius-full); border: 1px solid var(--line-strong); }
+.palette-role { font-family: var(--font); color: var(--mute); }
+.palette-note { margin: 0; font-size: var(--text-xs); line-height: var(--leading-snug); color: var(--body); }
 .tag-example { font-family: var(--mono); font-size: var(--text-2xs); color: var(--body); word-break: break-all; }
 
 /* 요청 만들기 (:::prompt, ::prompt-list) */
@@ -239,6 +254,12 @@ button { font: inherit; color: inherit; }
 .field :is(input, textarea) { flex: none; }
 .field .tag-input { font-family: var(--mono); max-width: 200px; }
 .tag-feedback { margin: var(--space-2) 0 0; font-size: var(--text-sm); color: var(--negative); }
+.field-help { margin-left: var(--space-2); font-style: normal; font-weight: 400; color: var(--mute); }
+.color-field { display: flex; align-items: center; gap: var(--space-2); }
+.color-swatch { position: relative; flex: none; width: var(--control-h); height: var(--control-h); border: 1.5px solid var(--line); border-radius: var(--radius-input); overflow: hidden; }
+.color-swatch.is-empty { background: repeating-linear-gradient(45deg, var(--soft) 0 6px, var(--canvas) 6px 12px); }
+.color-swatch input[type="color"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.request .check-row { margin-top: var(--space-3); }
 .prompt-preview-label { margin-top: var(--space-6); }
 .prompt-preview, .prompt-list .ask-body { white-space: pre-wrap; }
 .prompt-list .check-row { margin-top: var(--space-1); }

@@ -1,5 +1,8 @@
 import type { BlockOption, MdNode, Progress } from "./lesson-types";
 
+/** :::request 틀에서 활동지 칸 이름이 들어가는 자리. 예: {배경색}, {상자로 꾸밀 태그}. 앞뒤에 공백이 있는 `{ color: red; }`는 자리로 보지 않는다. */
+export const SHEET_PLACEHOLDER = /\{([^{}\s](?:[^{}\n]*[^{}\s])?)\}/g;
+
 export type InputField = "content" | "tag" | "title" | "titleTag";
 export const inputKey = (chooseId: string, item: string, field: InputField) => `${chooseId}:${item}:${field}`;
 
@@ -43,6 +46,29 @@ export function getPromptItems(node: MdNode, progress: Progress): PromptItem[] {
   });
 }
 
+export const sheetKey = (sheetId: string, field: string) => `sheet:${sheetId}:${field}`;
+export const sheetRequestKey = (sheetId: string, label: string) => `sheet-request:${sheetId}:${label}`;
+
+/** 활동지에서 아직 비어 있는 칸 이름 */
+export function emptySheetFields(sheetId: string, fields: BlockOption[], progress: Progress): string[] {
+  return fields.filter((field) => !(progress.inputs[sheetKey(sheetId, field.name)] ?? "").trim()).map((field) => field.name);
+}
+
+/** :::request 틀을 활동지 값으로 채운다. missing은 이 요청에 쓰였는데 아직 빈 칸이다. */
+export function fillRequest(node: MdNode, progress: Progress): { prompt: string; missing: string[] } {
+  const sheetId = node.attributes?.from ?? "";
+  const missing = new Set<string>();
+  const prompt = (node.template ?? "").replace(SHEET_PLACEHOLDER, (whole, field: string) => {
+    if (!node.options?.some((option) => option.name === field)) return whole;
+    const value = (progress.inputs[sheetKey(sheetId, field)] ?? "").trim();
+    if (!value) missing.add(field);
+    return value || `(${field})`;
+  });
+  return { prompt, missing: [...missing] };
+}
+
+const quoteAll = (names: string[]) => names.map((name) => `"${name}"`).join(", ");
+
 export function chooseLimits(node: MdNode) {
   const min = Number(node.attributes?.min ?? 1);
   const max = Number(node.attributes?.max ?? Number.POSITIVE_INFINITY);
@@ -75,6 +101,15 @@ export function unmetRequirements(nodes: MdNode[], progress: Progress): string[]
         const left = items.filter((item) => !unfilled.includes(item) && !progress.checks[requestCheckKey(chooseId, item.name)]);
         if (unfilled.length) messages.push(`${node.sourceStep ?? "앞 단계"}에서 ${unfilled.map((item) => `"${item.name}"`).join(", ")}의 문장과 태그를 채워요`);
         if (left.length) messages.push(`요청 ${left.length}개를 더 확인하고 체크해요`);
+      }
+      if (node.type === "containerDirective" && node.name === "sheet") {
+        const empty = emptySheetFields(node.attributes?.id ?? "", node.options ?? [], progress);
+        if (empty.length) messages.push(`활동지의 ${quoteAll(empty)} 칸을 채워요`);
+      }
+      if (node.type === "containerDirective" && node.name === "request") {
+        const { missing } = fillRequest(node, progress);
+        if (missing.length) messages.push(`${node.sourceStep ?? "앞 단계"} 활동지의 ${quoteAll(missing)} 칸을 채워요`);
+        else if (!progress.checks[sheetRequestKey(node.attributes?.from ?? "", node.label ?? "")]) messages.push(`"${node.label}" 요청을 보내고 확인해서 체크해요`);
       }
       if (node.children) walk(node.children);
     }

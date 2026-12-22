@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import remarkDirective from "remark-directive";
 // 한국어 조사가 바로 붙은 **굵게**(예: **설치(Install)**를)도 굵게로 읽는다.
 import remarkCjkFriendly from "remark-cjk-friendly";
+import { SHEET_PLACEHOLDER } from "./lesson-blocks";
 import type { BlockOption, LessonIssue, LessonMeta, LessonStep, LessonView, MdNode } from "./lesson-types";
 
 /** 교안에서 쓸 수 있는 블록. 이름과 화면에 보이는 기본 제목 */
@@ -19,11 +20,16 @@ export const CONTAINER_DIRECTIVES: Record<string, string> = {
   choose: "카드 고르기",
   tags: "태그 카드",
   prompt: "AI에게 보낼 요청 만들기",
+  sheet: "활동지",
+  request: "AI에게 보낼 요청",
+  palette: "분위기 예시",
 };
 export const LEAF_DIRECTIVES = ["agents", "prompt-list", "example"];
 
 /** 프롬프트 틀에서 학생 입력으로 바뀌는 자리 */
 export const PROMPT_PLACEHOLDERS = ["{덩어리}", "{내용}", "{태그}"];
+
+const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 
 type RawNode = MdNode & { data?: { directiveLabel?: boolean }; position?: { start?: { line?: number } } };
 
@@ -41,6 +47,19 @@ function templateText(node: MdNode): string {
   if (node.value !== undefined) return node.value;
   const inner = (node.children ?? []).map(templateText);
   return node.type === "root" ? inner.join("\n") : inner.join("");
+}
+
+/** `- 이름 | 설명 | #배경 #글자 #포인트 | 글꼴 이름 | font-family | 메모(선택)` 목록을 분위기 카드로 읽는다. */
+function parsePalette(body: MdNode[], issues: LessonIssue[], line?: number): BlockOption[] {
+  const items = body.filter((child) => child.type === "list").flatMap((list) => list.children ?? []);
+  if (!items.length) issues.push({ level: "error", message: ':::palette에는 "- 이름 | 설명 | #배경 #글자 #포인트 | 글꼴 이름 | font-family" 목록이 필요해요.', line });
+  return items.map((item) => {
+    const [name = "", description = "", colors = "", fontName = "", fontFamily = "", note = ""] = textOf(item).split("|").map((part) => part.trim());
+    const [background = "", text = "", point = ""] = colors.split(/\s+/);
+    if (![background, text, point].every((color) => HEX_COLOR.test(color))) issues.push({ level: "error", message: `:::palette "${name}"의 색은 #배경 #글자 #포인트처럼 6자리 색 코드 세 개로 적어요.`, line });
+    if (!name || !fontName || !fontFamily) issues.push({ level: "error", message: `:::palette "${name}"에 이름, 글꼴 이름, font-family가 모두 필요해요.`, line });
+    return { name, description, hint: colors, palette: { background, text, point, fontName, fontFamily, note } };
+  });
 }
 
 /** `- 이름 | 설명 | 힌트` 목록을 항목으로 읽는다. */
@@ -131,7 +150,7 @@ function normalize(nodes: RawNode[], view: LessonView, issues: LessonIssue[], li
       const attributes = node.attributes ?? {};
 
       // 입력을 받는 블록은 본문을 데이터로 바꿔 둔다.
-      if (name === "choose" || name === "tags") {
+      if (name === "choose" || name === "tags" || name === "sheet") {
         if (!attributes.id) issues.push({ level: "error", message: `:::${name}에는 {id=이름}이 필요해요.`, line });
         const options = parseOptions(body, name, issues, line);
         if (name === "choose") {
@@ -143,7 +162,24 @@ function normalize(nodes: RawNode[], view: LessonView, issues: LessonIssue[], li
             issues.push({ level: "error", message: `:::choose의 카드(${options.length}개)가 min(${min})보다 적어요.`, line });
           }
         }
+        if (name === "sheet") {
+          for (const option of options) {
+            if (option.hint.startsWith("#") && !HEX_COLOR.test(option.hint)) issues.push({ level: "error", message: `:::sheet "${option.name}"의 색 예시는 #ff8800처럼 6자리 색 코드로 적어요.`, line });
+          }
+        }
         result.push({ type: "containerDirective", name, label, attributes, options, children: [] });
+        continue;
+      }
+      if (name === "palette") {
+        if (attributes.css && !attributes.css.startsWith("/")) issues.push({ level: "error", message: ':::palette의 {css="/..."}는 / 로 시작하는 주소여야 해요.', line });
+        result.push({ type: "containerDirective", name, label, attributes, options: parsePalette(body, issues, line), children: [] });
+        continue;
+      }
+      if (name === "request") {
+        if (!attributes.from) issues.push({ level: "error", message: ":::request에는 {from=활동지 id}가 필요해요.", line });
+        if (!labelNode) issues.push({ level: "error", message: ":::request[요청 이름]처럼 이름이 필요해요.", line });
+        const template = templateText({ type: "root", children: body }).trim();
+        result.push({ type: "containerDirective", name, label, attributes, template, children: [] });
         continue;
       }
       if (name === "prompt") {
@@ -208,7 +244,23 @@ function linkBlocks(steps: LessonStep[], issues: LessonIssue[]) {
     return map;
   };
   const chooses = indexById("choose");
+  const sheets = indexById("sheet");
   indexById("tags");
+
+  const requestLabels = new Set<string>();
+  for (const request of byName("request")) {
+    const from = request.attributes?.from ?? "";
+    const sheet = sheets.get(from);
+    if (!sheet) issues.push({ level: "error", message: `:::request의 from="${from}"에 해당하는 :::sheet가 없어요.` });
+    const key = `${from}:${request.label}`;
+    if (requestLabels.has(key)) issues.push({ level: "error", message: `from="${from}"인 :::request의 이름 "${request.label}"이 두 번 쓰였어요.` });
+    requestLabels.add(key);
+    const fields = new Set((sheet?.options ?? []).map((option) => option.name));
+    const unknown = [...(request.template ?? "").matchAll(SHEET_PLACEHOLDER)].map((match) => match[1]).filter((field) => sheet && !fields.has(field));
+    if (unknown.length) issues.push({ level: "error", message: `:::request "${request.label}"의 {${unknown.join("}, {")}}가 활동지 "${from}"에 없어요.` });
+    request.options = sheet?.options;
+    request.sourceStep = sheet ? stepOf.get(sheet) : undefined;
+  }
   const prompts = new Map<string, MdNode>();
 
   for (const prompt of byName("prompt")) {

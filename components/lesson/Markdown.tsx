@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import type { MdNode } from "@/lib/lesson-types";
-import { ChooseBlock, ExampleViewer, PromptBuilder, PromptList, TagCards } from "./blocks";
+import { ChooseBlock, ExampleViewer, PaletteCards, PromptBuilder, PromptList, RequestBlock, SheetBlock, TagCards } from "./blocks";
 import { CopyButton } from "./CopyButton";
 import { useLesson } from "./lesson-context";
 
@@ -54,7 +54,12 @@ function Node({ node }: { node: MdNode }): ReactNode {
     case "thematicBreak":
       return <hr />;
     case "code":
-      return <pre className="code-block"><code>{node.value}</code></pre>;
+      return (
+        <div className="code-wrap">
+          <pre className="code-block"><code>{node.value}</code></pre>
+          <CopyButton text={node.value ?? ""} className="button button-secondary code-copy" />
+        </div>
+      );
     case "list":
       return <List node={node} />;
     case "listItem":
@@ -165,6 +170,12 @@ function Directive({ node }: { node: MdNode }) {
       return <TagCards node={node} />;
     case "prompt":
       return <PromptBuilder node={node} />;
+    case "sheet":
+      return <SheetBlock node={node} />;
+    case "request":
+      return <RequestBlock node={node} />;
+    case "palette":
+      return <PaletteCards node={node} />;
     default:
       return null;
   }
@@ -182,6 +193,7 @@ function AgentsCard() {
       <ol>
         <li><strong>지침 전체 복사</strong>를 눌러요.</li>
         <li>VS Code에서 프로젝트의 <code className="inline-code">AGENTS.md</code>를 열고, 원래 내용을 모두 선택(<code className="inline-code">Ctrl+A</code> / <code className="inline-code">Cmd+A</code>)한 뒤 붙여 넣어 저장해요.</li>
+        {session > 1 && <li>Codex 패널 위쪽의 <strong>새 대화(+)</strong>를 눌러요. 지난 대화는 지난 회차 지침을 기억하고 있어서, 지침을 바꾼 뒤에는 새 대화로 시작해요.</li>}
         <li>Codex에 <strong>&ldquo;이번 회차 지침을 한 줄로 요약해 줘&rdquo;</strong>라고 보내서, {session}회차 내용이 나오는지 확인해요.</li>
         <li>소스 제어에서 <code className="inline-code">{session}회차 AI 지침 적용</code>이라고 적고 커밋해요.</li>
       </ol>

@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
-export function CopyButton({ text, label = "복사", className = "button button-secondary" }: { text: string; label?: string; className?: string }) {
+export function CopyButton({ text, label = "복사", className = "button button-secondary", children }: { text: string; label?: string; className?: string; children?: ReactNode }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -22,6 +22,7 @@ export function CopyButton({ text, label = "복사", className = "button button-
 
   return (
     <button type="button" className={className} onClick={copy}>
+      {children}
       {copied ? "복사했어요" : label}
     </button>
   );

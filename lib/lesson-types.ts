@@ -25,7 +25,10 @@ export type MdNode = {
 };
 
 /** `- 이름 | 설명 | 힌트` 한 줄 */
-export type BlockOption = { name: string; description: string; hint: string };
+export type BlockOption = { name: string; description: string; hint: string; palette?: PaletteInfo };
+
+/** :::palette 카드 한 장의 색과 글꼴 */
+export type PaletteInfo = { background: string; text: string; point: string; fontName: string; fontFamily: string; note: string };
 
 /** 브라우저에 저장하는 학생 진행 */
 export type Progress = {

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { BlockOption, MdNode } from "@/lib/lesson-types";
-import { chooseLimits, getPromptItems, inputKey, requestCheckKey, type InputField } from "@/lib/lesson-blocks";
+import { chooseLimits, fillRequest, getPromptItems, inputKey, requestCheckKey, sheetKey, sheetRequestKey, type InputField } from "@/lib/lesson-blocks";
 import { CopyButton } from "./CopyButton";
 import { useLesson } from "./lesson-context";
 
@@ -211,6 +211,112 @@ export function PromptList({ node }: { node: MdNode }) {
 // 테두리는 모든 요소에, 태그 이름표는 마우스를 올린 요소와 고른 요소에만 붙인다(겹치지 않게).
 // 고른 요소의 부모들은 진한 테두리로 표시한다.
 // 예시 페이지(iframe)는 교안의 CSS 토큰을 못 읽으므로, 넣는 순간 교안 토큰 값을 읽어 채운다.
+const HEX = /^#[0-9a-fA-F]{6}$/;
+
+/** :::sheet — 활동지. 예시가 #색 코드인 칸은 색상 선택기로 고른다. */
+export function SheetBlock({ node }: { node: MdNode }) {
+  const { progress, update } = useLesson();
+  const sheetId = node.attributes?.id ?? "";
+
+  function setValue(field: string, value: string) {
+    update((current) => ({ ...current, inputs: { ...current.inputs, [sheetKey(sheetId, field)]: value } }));
+  }
+
+  return (
+    <section className="card sheet">
+      <p className="card-label">{node.label}</p>
+      {(node.options ?? []).map((field) => {
+        const value = progress.inputs[sheetKey(sheetId, field.name)] ?? "";
+        const isColor = field.hint.startsWith("#");
+        return (
+          <label key={field.name} className="field">
+            <span>{field.name}{field.description && <em className="field-help">{field.description}</em>}</span>
+            {isColor ? (
+              <span className="color-field">
+                {/* 비어 있을 때는 예시 색 대신 빗금을 보여 줘서 채운 것처럼 보이지 않게 한다. */}
+                <span className={`color-swatch${HEX.test(value) ? "" : " is-empty"}`} style={HEX.test(value) ? { background: value } : undefined}>
+                  <input type="color" value={HEX.test(value) ? value : field.hint} onChange={(event) => setValue(field.name, event.target.value)} aria-label={`${field.name} 고르기`} />
+                </span>
+                <input className="tag-input" value={value} onChange={(event) => setValue(field.name, event.target.value)} placeholder={`예: ${field.hint}`} maxLength={30} {...tagInputProps} />
+              </span>
+            ) : (
+              <input value={value} onChange={(event) => setValue(field.name, event.target.value)} placeholder={field.hint ? `예: ${field.hint}` : undefined} maxLength={80} />
+            )}
+          </label>
+        );
+      })}
+    </section>
+  );
+}
+
+/** :::request — 활동지 값으로 채운 요청. 다 채워야 복사하고 체크할 수 있다. */
+export function RequestBlock({ node }: { node: MdNode }) {
+  const { progress, update } = useLesson();
+  const { prompt, missing } = fillRequest(node, progress);
+  const key = sheetRequestKey(node.attributes?.from ?? "", node.label ?? "");
+  const ready = !missing.length;
+  return (
+    <section className="card request">
+      <div className="card-head">
+        <p className="card-label">{node.label}</p>
+        {ready && <CopyButton text={prompt} />}
+      </div>
+      <div className="ask-body prompt-preview">{prompt}</div>
+      {ready ? (
+        <label className="check-row">
+          <input type="checkbox" checked={progress.checks[key] ?? false} onChange={() => update((value) => ({ ...value, checks: { ...value.checks, [key]: !value.checks[key] } }))} />
+          <span>화면에서 확인하고 커밋했어요.</span>
+        </label>
+      ) : (
+        <p className="tag-feedback">{node.sourceStep ?? "앞 단계"} 활동지의 {missing.map((name) => `"${name}"`).join(", ")} 칸을 먼저 채워요.</p>
+      )}
+    </section>
+  );
+}
+
+/** :::palette — 색과 글꼴을 실제로 입힌 분위기 카드. 색 코드와 글꼴 이름을 눌러 복사한다. */
+export function PaletteCards({ node }: { node: MdNode }) {
+  const css = node.attributes?.css;
+  useEffect(() => {
+    if (!css || document.querySelector(`link[data-palette="${css}"]`)) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = css;
+    link.dataset.palette = css;
+    document.head.append(link);
+  }, [css]);
+
+  return (
+    <section className="card">
+      <p className="card-label">{node.label}</p>
+      <div className="palette-grid">
+        {(node.options ?? []).map(({ name, description, palette }) => palette && (
+          <div key={name} className="palette-card">
+            <div className="palette-preview" style={{ background: palette.background, color: palette.text, fontFamily: `'${palette.fontFamily}', sans-serif` }}>
+              <p className="palette-preview-title" style={{ color: palette.point }}>좋아하는 것</p>
+              <p className="palette-preview-text">요즘 저는 ○○에 푹 빠져 있어요.</p>
+            </div>
+            <p className="palette-name">{name}<span>{description}</span></p>
+            <div className="palette-chips">
+              {([["배경", palette.background], ["글자", palette.text], ["포인트", palette.point]] as const).map(([role, color]) => (
+                <CopyButton key={role} text={color} label={color} className="palette-chip">
+                  <span className="palette-swatch" style={{ background: color }} />
+                  <span className="palette-role">{role}</span>
+                </CopyButton>
+              ))}
+              <CopyButton text={palette.fontFamily} label={palette.fontFamily} className="palette-chip">
+                <span className="palette-role">글꼴 · {palette.fontName}</span>
+              </CopyButton>
+            </div>
+            {palette.note && <p className="palette-note">{palette.note}</p>}
+          </div>
+        ))}
+      </div>
+      <p className="card-note">색 코드나 글꼴 이름을 누르면 복사돼요.</p>
+    </section>
+  );
+}
+
 function structureCss() {
   const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   const accent = token("--accent");
