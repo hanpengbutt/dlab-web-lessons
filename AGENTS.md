@@ -8,6 +8,8 @@
 - `ai-guides/common.md`, `ai-guides/sessions/NN.md`: 학생 저장소의 AGENTS.md로 들어갈 지침. 교안의 `::agents` 블록이 둘을 합친다.
 - `docs/수업-운영-방식.md`: 수업 운영 규칙 (지침 전달, 기록, 교사 개입, Git 규칙)
 - `student-template/`: 학생 시작 저장소의 원본. GitHub의 공개 템플릿 저장소 `dlab-web-template`과 연결된다. 학생은 1회차에 이 템플릿으로 자기 계정에 `dlab-web`을 만들어 클론한다. **교안 저장소에서는 .gitignore로 제외하고, 이 폴더 안에서 별도 Git 저장소로 관리한다.** 교안에서 `index.html`, `AGENTS.md`, `기록/`을 언급하면 이 폴더 내용과 맞는지 확인한다.
+- `reference/after-NN/`: N회차를 마친 학생 저장소의 기준 결과물(템플릿과 달라진 파일만). 다음 회차 교안과 리허설의 출발점이다.
+- `docs/교안-체크리스트.md`: 교안 검수 기준. 수업 준비·리허설에서 나온 피드백을 원리 형태로 쌓는다.
 - `lib/parse-lesson.ts`: 교안 분석기. 블록 종류를 추가하면 `CONTAINER_DIRECTIVES`, `components/lesson/Markdown.tsx`, `docs/교안-형식.md`를 함께 고친다.
 
 ## 교안 작성 원칙
