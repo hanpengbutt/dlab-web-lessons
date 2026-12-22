@@ -139,7 +139,7 @@ button { font: inherit; color: inherit; }
 .step-item.current .step-title, .step-item.done .step-title { color: var(--ink); }
 
 /* 단계 본문 */
-.step { width: 100%; max-width: var(--content-max); margin: 0 auto; padding: var(--space-12) var(--space-8) var(--space-20); }
+.step { width: 100%; max-width: var(--content-max); margin: 0 auto; padding: var(--space-12) var(--space-8) var(--space-20); overflow-wrap: break-word; }
 .step-top { display: flex; justify-content: space-between; align-items: baseline; }
 .step-eyebrow { margin: 0; color: var(--accent); font-weight: 800; font-size: var(--text-md); }
 .step-count { margin: 0; color: var(--mute); font-size: var(--text-md); }
@@ -297,7 +297,7 @@ button { font: inherit; color: inherit; }
   .header-title { order: 3; flex-basis: 100%; }
   .header-name { font-size: var(--text-lg); }
   .progress { width: auto; flex: 1; min-width: 120px; }
-  .lesson-body { grid-template-columns: 1fr; }
+  .lesson-body { grid-template-columns: minmax(0, 1fr); }
   .steps { border-right: 0; border-bottom: 1px solid var(--line); }
   .steps-toggle { display: flex; justify-content: space-between; gap: var(--space-3); width: 100%; padding: var(--space-3) var(--space-4); border: 0; background: var(--soft); font-weight: 700; font-size: var(--text-md); text-align: left; cursor: pointer; }
   .steps-toggle span:last-child { color: var(--mute); flex-shrink: 0; }
@@ -308,7 +308,7 @@ button { font: inherit; color: inherit; }
   .card, .concept, .teacher { padding: var(--space-5); border-radius: var(--radius-card-sm); }
   .callout { padding: var(--space-4) var(--space-5); }
   .card-head { flex-wrap: wrap; }
-  .field-row { grid-template-columns: 1fr; }
+  .field-row { grid-template-columns: minmax(0, 1fr); }
   .home-header { height: auto; padding: var(--space-3) var(--space-4); }
   .lesson-card { grid-template-columns: 1fr; grid-template-areas: "session" "title" "summary" "badge"; justify-items: start; gap: var(--space-1); }
 }
