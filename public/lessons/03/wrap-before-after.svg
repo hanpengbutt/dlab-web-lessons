@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="묶기 전에는 body 안에 h1, p, h2, ul, h2, p가 한 줄씩 쌓여 있다. 묶은 뒤에는 body 안에 소개 section(h1, p)과 div(class pair)가 있고, div 안에 좋아하는 것 section(h2, ul)과 요즘 빠진 것 section(h2, p)이 들어 있다">
+  <style>
+    .title { font: 800 16px Pretendard, -apple-system, sans-serif; fill: #111; }
+    .tag { font: 700 14px ui-monospace, Menlo, monospace; fill: #2b2b2b; }
+    .label { font: 700 13px ui-monospace, Menlo, monospace; fill: #ef5a1f; }
+    .small { font: 500 13px Pretendard, -apple-system, sans-serif; fill: #8a8a8a; }
+  </style>
+
+  <!-- 묶기 전 -->
+  <text class="title" x="24" y="30">묶기 전</text>
+  <rect x="24" y="44" width="220" height="300" rx="10" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="6 5" />
+  <text class="small" x="36" y="64">body</text>
+  <g>
+    <rect x="40" y="76" width="188" height="34" rx="6" fill="#f3f3f3" /><text class="tag" x="52" y="98">h1 저는 ○○이에요</text>
+    <rect x="40" y="118" width="188" height="34" rx="6" fill="#f3f3f3" /><text class="tag" x="52" y="140">p 한 줄 소개</text>
+    <rect x="40" y="160" width="188" height="34" rx="6" fill="#f3f3f3" /><text class="tag" x="52" y="182">h2 좋아하는 것</text>
+    <rect x="40" y="202" width="188" height="34" rx="6" fill="#f3f3f3" /><text class="tag" x="52" y="224">ul 목록</text>
+    <rect x="40" y="244" width="188" height="34" rx="6" fill="#f3f3f3" /><text class="tag" x="52" y="266">h2 요즘 빠진 것</text>
+    <rect x="40" y="286" width="188" height="34" rx="6" fill="#f3f3f3" /><text class="tag" x="52" y="308">p 문장</text>
+  </g>
+
+  <path d="M262 194 H300 M290 184 L300 194 L290 204" stroke="#111" stroke-width="2.5" fill="none" />
+
+  <!-- 묶은 뒤 -->
+  <text class="title" x="316" y="30">묶은 뒤</text>
+  <rect x="316" y="44" width="300" height="340" rx="10" fill="#ffffff" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="6 5" />
+  <text class="small" x="328" y="64">body</text>
+
+  <rect x="332" y="74" width="268" height="94" rx="8" fill="#fff3ec" stroke="#ef5a1f" stroke-width="2" />
+  <text class="label" x="344" y="92">section class="intro"</text>
+  <rect x="344" y="100" width="244" height="26" rx="5" fill="#ffffff" /><text class="tag" x="354" y="118">h1</text>
+  <rect x="344" y="132" width="244" height="26" rx="5" fill="#ffffff" /><text class="tag" x="354" y="150">p</text>
+
+  <rect x="332" y="180" width="268" height="190" rx="8" fill="#ffffff" stroke="#111" stroke-width="2" />
+  <text class="label" x="344" y="198" style="fill:#111">div class="pair"</text>
+  <text class="small" x="344" y="216">나란히 놓으려고 묶은 상자</text>
+
+  <rect x="344" y="226" width="118" height="132" rx="8" fill="#fff3ec" stroke="#ef5a1f" stroke-width="2" />
+  <text class="label" x="354" y="246">section</text>
+  <rect x="354" y="256" width="98" height="26" rx="5" fill="#ffffff" /><text class="tag" x="362" y="274">h2</text>
+  <rect x="354" y="288" width="98" height="58" rx="5" fill="#ffffff" /><text class="tag" x="362" y="306">ul</text>
+
+  <rect x="470" y="226" width="118" height="132" rx="8" fill="#fff3ec" stroke="#ef5a1f" stroke-width="2" />
+  <text class="label" x="480" y="246">section</text>
+  <rect x="480" y="256" width="98" height="26" rx="5" fill="#ffffff" /><text class="tag" x="488" y="274">h2</text>
+  <rect x="480" y="288" width="98" height="26" rx="5" fill="#ffffff" /><text class="tag" x="488" y="306">p</text>
+</svg>

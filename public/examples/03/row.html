@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>배치 예시: 가로</title>
+  <!-- 예시라서 CSS를 이 파일 안에 넣었어요. 여러분은 style.css에 써요. -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px; font-family: sans-serif; line-height: 1.6; background-color: #fdf8f3; color: #333333; }
+    h1 { margin: 0 0 4px; }
+    h2 { margin: 0 0 8px; color: #e0703a; font-size: 20px; }
+    section { background-color: #ffffff; border: 2px solid #f0d9c8; border-radius: 12px; padding: 16px; }
+    ul, p { margin: 0; }
+
+    /* 가로: 소개 아래에 덩어리 세 개를 나란히 놓아요 */
+    .pair {
+      display: flex;
+      flex-direction: row;
+      gap: 16px;
+      align-items: flex-start;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <section class="intro">
+    <h1>고양이 집사 민트</h1>
+    <p>고양이 두 마리랑 사는 중학생이에요.</p>
+  </section>
+  <div class="pair">
+    <section>
+      <h2>좋아하는 것</h2>
+      <ul>
+        <li>낮잠 자는 고양이 구경하기</li>
+        <li>떡볶이</li>
+        <li>비 오는 날 듣는 노래</li>
+      </ul>
+    </section>
+    <section>
+      <h2>잘하는 것</h2>
+      <p>고양이가 숨은 곳을 10초 안에 찾을 수 있어요.</p>
+    </section>
+    <section>
+      <h2>요즘 빠진 것</h2>
+      <p>종이로 고양이 집 만들기에 빠져 있어요.</p>
+    </section>
+  </div>
+</body>
+</html>

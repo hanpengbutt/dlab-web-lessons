@@ -1,0 +1,55 @@
+@font-face {
+  font-family: 'HadaBatang';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030115@static-1960/static-1960/HadaBatang-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'HadaBatang';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2611030115@static-1960/static-1960/HadaBatang-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #f5f1ea;
+  color: #3b3a36;
+  font-family: 'HadaBatang';
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+}
+
+.page {
+  width: 100%;
+  max-width: 760px;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+h2 {
+  color: #6b8f71;
+}
+
+.favorite {
+  width: 320px;
+  border: 2px solid #6b8f71;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.pair {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}

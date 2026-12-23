@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" role="img" aria-label="flex-direction이 row면 주축이 가로, 교차축이 세로다. justify-content는 주축(가로), align-items는 교차축(세로) 방향으로 배치한다. column이면 주축이 세로, 교차축이 가로가 되어 justify-content는 세로, align-items는 가로 방향으로 배치한다">
+  <style>
+    .title { font: 800 15px ui-monospace, Menlo, monospace; fill: #111; }
+    .axis { font: 800 14px Pretendard, -apple-system, sans-serif; fill: #ef5a1f; }
+    .axis2 { font: 800 14px Pretendard, -apple-system, sans-serif; fill: #2563eb; }
+    .prop { font: 700 13px ui-monospace, Menlo, monospace; fill: #ef5a1f; }
+    .prop2 { font: 700 13px ui-monospace, Menlo, monospace; fill: #2563eb; }
+    .num { font: 800 15px Pretendard, -apple-system, sans-serif; fill: #fff; }
+  </style>
+
+  <!-- row -->
+  <text class="title" x="24" y="28">flex-direction: row</text>
+  <rect x="24" y="44" width="260" height="150" rx="10" fill="#fff3ec" stroke="#ef5a1f" stroke-width="3" />
+  <rect x="40" y="60" width="60" height="60" rx="8" fill="#2563eb" /><text class="num" x="70" y="96" text-anchor="middle">1</text>
+  <rect x="110" y="60" width="60" height="60" rx="8" fill="#16a34a" /><text class="num" x="140" y="96" text-anchor="middle">2</text>
+  <rect x="180" y="60" width="60" height="60" rx="8" fill="#9333ea" /><text class="num" x="210" y="96" text-anchor="middle">3</text>
+  <!-- 주축: 가로 -->
+  <path d="M24 216 H284 M274 208 L284 216 L274 224" stroke="#ef5a1f" stroke-width="2.5" fill="none" />
+  <text class="axis" x="24" y="244">주축 (가로)</text>
+  <text class="prop" x="24" y="264">→ justify-content</text>
+  <!-- 교차축: 세로 -->
+  <path d="M304 44 V194 M296 184 L304 194 L312 184" stroke="#2563eb" stroke-width="2.5" fill="none" />
+  <text class="axis2" x="24" y="300">교차축 (세로)</text>
+  <text class="prop2" x="24" y="320">→ align-items</text>
+
+  <!-- column -->
+  <text class="title" x="356" y="28">flex-direction: column</text>
+  <rect x="356" y="44" width="190" height="230" rx="10" fill="#fff3ec" stroke="#ef5a1f" stroke-width="3" />
+  <rect x="372" y="60" width="60" height="56" rx="8" fill="#2563eb" /><text class="num" x="402" y="94" text-anchor="middle">1</text>
+  <rect x="372" y="124" width="60" height="56" rx="8" fill="#16a34a" /><text class="num" x="402" y="158" text-anchor="middle">2</text>
+  <rect x="372" y="188" width="60" height="56" rx="8" fill="#9333ea" /><text class="num" x="402" y="222" text-anchor="middle">3</text>
+  <!-- 주축: 세로 -->
+  <path d="M564 44 V274 M556 264 L564 274 L572 264" stroke="#ef5a1f" stroke-width="2.5" fill="none" />
+  <text class="axis" x="580" y="140">주축</text>
+  <text class="axis" x="580" y="160">(세로)</text>
+  <!-- 교차축: 가로 -->
+  <path d="M356 294 H546 M536 286 L546 294 L536 302" stroke="#2563eb" stroke-width="2.5" fill="none" />
+  <text class="axis2" x="356" y="322">교차축 (가로) → align-items</text>
+  <text class="prop" x="356" y="350">주축(세로) → justify-content</text>
+</svg>

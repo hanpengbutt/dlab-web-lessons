@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>flex 놀이터</title>
+  <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+  <style>
+    /* 교안 사이트의 색과 글꼴 값을 그대로 옮겨 썼어요 (app/globals.css의 :root) */
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px; font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #111111; background-color: #ffffff; }
+    code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .panel { display: flex; flex-direction: column; gap: 10px; }
+    .group-title { margin: 0 0 2px; font-size: 18px; font-weight: 800; color: #111111; }
+    .group-title code { margin-left: 6px; font-size: 16px; font-weight: 700; color: #ef5a1f; }
+    .control { display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: start; gap: 8px; }
+    .control-name { justify-self: start; font-size: 14px; font-weight: 700; line-height: 32px; color: #2b2b2b; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { min-height: 32px; padding: 0 12px; border: 1px solid #d6d6d6; border-radius: 9999px; background-color: #ffffff; color: #2b2b2b; font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; cursor: pointer; }
+    .chip:hover { border-color: #111111; }
+    .chip[aria-pressed="true"] { border-color: #111111; background-color: #111111; color: #ffffff; }
+    .chip .default { margin-left: 4px; font-family: Pretendard, sans-serif; font-size: 11px; font-weight: 500; opacity: 0.7; }
+    .control.is-off .chip { opacity: 0.4; }
+    .range { display: flex; align-items: center; gap: 12px; min-height: 32px; }
+    .range input { flex: 1; max-width: 320px; accent-color: #ef5a1f; }
+    .range output { min-width: 52px; font-size: 13px; font-weight: 700; }
+    .hint { margin: 0; font-size: 13px; color: #8a8a8a; }
+    .divider { height: 1px; margin: 6px 0; background-color: #e7e7e7; }
+
+    .stage { margin-top: 20px; padding: 12px; height: 430px; border-radius: 16px; background-color: #f4f4f5; overflow: visible; }
+    #parent { max-width: 100%; height: 100%; padding: 8px; border: 3px solid #ef5a1f; border-radius: 12px; background-color: #fff3ec; }
+    .item { padding: 8px 12px; border-radius: 8px; color: #ffffff; font-weight: bold; }
+    .item1 { background-color: #2563eb; }
+    .item2 { background-color: #16a34a; }
+    .item3 { background-color: #9333ea; }
+    .item4 { background-color: #ea580c; }
+    .item5 { background-color: #0891b2; }
+    .item6 { background-color: #db2777; }
+    .legend { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12px; color: #8a8a8a; }
+
+    .codes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 16px; }
+    .code { margin: 0; padding: 14px 12px; border-radius: 16px; background-color: #f4f4f5; font-size: 12px; line-height: 1.6; white-space: pre-wrap; }
+    .code-note { margin: 6px 0 0; font-size: 12px; color: #8a8a8a; }
+    .code-note b { color: #ef5a1f; }
+    .code .changed { color: #ef5a1f; font-weight: 800; }
+    .code .note { color: #8a8a8a; }
+
+    @media (max-width: 520px) {
+      .control { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .codes { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <p class="group-title">부모 <code>.parent</code></p>
+    <div class="control" data-prop="display"><span class="control-name mono">display</span><div class="chips"></div></div>
+    <div class="control" data-prop="flex-direction"><span class="control-name mono">flex-direction</span><div class="chips"></div></div>
+    <div class="control" data-prop="justify-content"><span class="control-name mono">justify-content</span><div class="chips"></div></div>
+    <div class="control" data-prop="align-items"><span class="control-name mono">align-items</span><div class="chips"></div></div>
+    <div class="control" data-prop="flex-wrap"><span class="control-name mono">flex-wrap</span><div class="chips"></div></div>
+    <div class="control" data-prop="gap"><span class="control-name mono">gap</span><div class="chips"></div></div>
+    <div class="control"><span class="control-name mono">width</span>
+      <div class="range"><input id="width" type="range" min="200" max="600" step="10" value="600" aria-label="부모 너비"><output id="width-value">600px</output></div>
+    </div>
+    <p class="hint" id="flex-hint">flex-direction부터 gap까지는 display: flex일 때만 동작해요. 부모 width를 줄여서 자리가 모자라게 하면 nowrap은 한 줄에 억지로 넣어서 상자가 찌그러지거나 부모 밖으로 넘치고, wrap은 다음 줄로 넘겨요.</p>
+    <div class="divider"></div>
+    <p class="group-title">자식 <code>.item</code></p>
+    <div class="control" data-prop="item-width"><span class="control-name mono">width</span><div class="chips"></div></div>
+  </div>
+
+  <div class="stage">
+    <div id="parent">
+      <div class="item item1">1 하나</div>
+      <div class="item item2">2 둘째</div>
+      <div class="item item3">3 두 줄<br>상자</div>
+      <div class="item item4">4</div>
+      <div class="item item5">5 다섯</div>
+      <div class="item item6">6 여섯</div>
+    </div>
+  </div>
+  <div class="legend"><span>주황 테두리 = 부모</span><span>색 상자 1~6 = 자식</span></div>
+
+  <div class="codes">
+    <pre class="code" id="parent-code"></pre>
+    <pre class="code" id="item-code"></pre>
+  </div>
+  <p class="code-note"><b>주황 글씨</b>는 기본값에서 바꾼 값이에요.</p>
+
+  <script>
+    // 속성마다 고를 수 있는 값. 첫 번째 값이 CSS 기본값이에요.
+    const options = {
+      "display": ["block", "flex"],
+      "flex-direction": ["row", "column"],
+      "justify-content": ["flex-start", "center", "flex-end", "space-between", "space-around"],
+      "align-items": ["stretch", "flex-start", "center", "flex-end"],
+      "flex-wrap": ["nowrap", "wrap"],
+      "gap": ["0px", "12px", "24px"],
+      "item-width": ["auto", "120px", "200px"],
+    };
+    const state = { "display": "flex", "flex-direction": "row", "justify-content": "flex-start", "align-items": "stretch", "flex-wrap": "nowrap", "gap": "12px", "item-width": "auto" };
+    const flexOnly = ["flex-direction", "justify-content", "align-items", "flex-wrap", "gap"];
+    const parent = document.getElementById("parent");
+    const items = document.querySelectorAll(".item");
+    const widthInput = document.getElementById("width");
+
+    for (const control of document.querySelectorAll(".control[data-prop]")) {
+      const prop = control.dataset.prop;
+      const chips = control.querySelector(".chips");
+      options[prop].forEach((value, index) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "chip";
+        chip.textContent = value;
+        if (index === 0) chip.insertAdjacentHTML("beforeend", '<span class="default">기본값</span>');
+        chip.addEventListener("click", () => { state[prop] = value; draw(); });
+        chips.append(chip);
+      });
+    }
+    widthInput.addEventListener("input", draw);
+
+    function line(name, value, isDefault) {
+      return "  " + name + ": " + (isDefault ? value : '<span class="changed">' + value + "</span>") + ";";
+    }
+
+    function draw() {
+      const isFlex = state.display === "flex";
+      const width = widthInput.value + "px";
+      document.getElementById("width-value").textContent = width;
+
+      // 화면
+      parent.style.width = width;
+      parent.style.display = state.display;
+      for (const prop of flexOnly) parent.style.setProperty(prop, state[prop]);
+      items.forEach((item) => { item.style.width = state["item-width"] === "auto" ? "" : state["item-width"]; });
+
+      // 버튼
+      for (const control of document.querySelectorAll(".control[data-prop]")) {
+        const prop = control.dataset.prop;
+        control.classList.toggle("is-off", flexOnly.includes(prop) && !isFlex);
+        control.querySelectorAll(".chip").forEach((chip, index) => chip.setAttribute("aria-pressed", String(options[prop][index] === state[prop])));
+      }
+
+      // 코드: 기본값에서 바꾼 값은 주황색
+      const parentLines = [".parent {", "  width: " + width + ";", line("display", state.display, state.display === "block")];
+      if (isFlex) for (const prop of flexOnly) parentLines.push(line(prop, state[prop], state[prop] === options[prop][0]));
+      parentLines.push("}");
+      const itemLines = [".item {", "  padding: 8px 12px;", "  border-radius: 8px;", "  color: #ffffff;", "  font-weight: bold;"];
+      if (state["item-width"] !== "auto") itemLines.push(line("width", state["item-width"], false));
+      itemLines.push("}");
+      ["#2563eb", "#16a34a", "#9333ea", "#ea580c", "#0891b2", "#db2777"].forEach((color, index) => itemLines.push(".item" + (index + 1) + " { background-color: " + color + "; }"));
+      document.getElementById("parent-code").innerHTML = parentLines.join("\n");
+      document.getElementById("item-code").innerHTML = itemLines.join("\n");
+    }
+
+    draw();
+  </script>
+</body>
+</html>
