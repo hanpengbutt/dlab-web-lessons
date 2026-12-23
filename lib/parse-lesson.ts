@@ -131,6 +131,7 @@ function normalize(nodes: RawNode[], view: LessonView, issues: LessonIssue[], li
       const attributes = node.attributes ?? {};
       if (node.name === "prompt-list" && !attributes.from) issues.push({ level: "error", message: "::prompt-list에는 {from=카드 고르기 id}가 필요해요.", line });
       if (node.name === "example" && !attributes.src?.startsWith("/")) issues.push({ level: "error", message: '::example에는 {src="/examples/..."} 처럼 / 로 시작하는 주소가 필요해요.', line });
+      if (node.name === "example" && attributes.tools !== undefined && attributes.tools !== "open") issues.push({ level: "error", message: '::example의 tools는 "open"(새 창 버튼만)만 쓸 수 있어요. 생략하면 버튼 세 개가 모두 보여요.', line });
       result.push({ type: "leafDirective", name: node.name, attributes });
       continue;
     }

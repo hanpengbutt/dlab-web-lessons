@@ -339,11 +339,12 @@ function clearPicked(doc: Document) {
   });
 }
 
-/** ::example — 예시 페이지를 보여 주고, [구조 보기]로 태그와 부모-자식 관계를 표시한다. */
+/** ::example — 예시 페이지를 보여 주고, [구조 보기]로 태그와 부모-자식 관계를 표시한다. tools=open이면 [새 창]만 둔다. */
 export function ExampleViewer({ node }: { node: MdNode }) {
   const src = node.attributes?.src ?? "";
   const title = node.attributes?.title ?? "예시 페이지";
   const height = Number(node.attributes?.height ?? 460);
+  const openOnly = node.attributes?.tools === "open";
   const frame = useRef<HTMLIFrameElement>(null);
   const structureOn = useRef(false);
   const [structure, setStructure] = useState(false);
@@ -403,8 +404,12 @@ export function ExampleViewer({ node }: { node: MdNode }) {
       <div className="card-head">
         <p className="card-label">{title}</p>
         <div className="example-actions">
-          <button type="button" className={`button ${structure ? "button-dark" : "button-secondary"}`} onClick={() => { setStructure((on) => !on); setPath([]); }} aria-pressed={structure}>구조 보기</button>
-          <button type="button" className={`button ${showCode ? "button-dark" : "button-secondary"}`} onClick={toggleCode} aria-pressed={showCode}>코드 보기</button>
+          {!openOnly && (
+            <>
+              <button type="button" className={`button ${structure ? "button-dark" : "button-secondary"}`} onClick={() => { setStructure((on) => !on); setPath([]); }} aria-pressed={structure}>구조 보기</button>
+              <button type="button" className={`button ${showCode ? "button-dark" : "button-secondary"}`} onClick={toggleCode} aria-pressed={showCode}>코드 보기</button>
+            </>
+          )}
           <a className="button button-secondary" href={src} target="_blank" rel="noreferrer">새 창</a>
         </div>
       </div>
